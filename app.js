@@ -1,12 +1,25 @@
 let amigos = []
 
+
 function agregarAmigo() { 
-    let adicionaAmigo = document.getElementById("amigo");
-    let amigo = adicionaAmigo.value; 
+    const adicionaAmigo = document.getElementById("amigo");
+    const amigo = adicionaAmigo.value; 
 
 
     if (amigo === "") {
         alert("Porfavor, ingrese un nombre");
+        return;
+    }
+    if (amigos.includes(amigo)) {
+        alert("Este amigo ya está en la lista");
+        return;
+    }   
+    if (amigos.length >= 10) {
+        alert("No se pueden agregar más de 10 amigos");
+        return;
+    }
+    if (!/^[a-zA-Z\s]+$/.test(amigo)) {
+        alert("El nombre del amigo no puede contener números ni caracteres especiales");
         return;
     }
 
@@ -38,6 +51,10 @@ function mostrarAmigos() {
         alert("No hay amigos para sortear");
         return;
     }
+    if(amigos.length === 2) {
+        alert("Se necesitan al menos 3 amigos para sortear");
+        return;
+    }
 
     const indice = Math.floor(Math.random() * amigos.length);
     const amigoSorteado = amigos[indice];
@@ -45,6 +62,4 @@ function mostrarAmigos() {
     const resultado = document.getElementById("resultado");
     resultado.innerHTML = `<li>🎉 El amigo secreto es: <strong>${amigoSorteado}</strong>!! 🎉</li>`;
  }
-
-
 

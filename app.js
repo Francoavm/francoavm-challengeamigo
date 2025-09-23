@@ -12,9 +12,13 @@ function agregarAmigo() {
 
     amigos.push(amigo); 
     console.log(amigos);
+    limpiarcampo();
     mostrarAmigos();
 }
 
+function limpiarcampo() {
+    document.querySelector("#amigo").value = "";
+}
 
 
 function mostrarAmigos() {

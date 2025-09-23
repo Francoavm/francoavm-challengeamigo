@@ -24,7 +24,6 @@ function agregarAmigo() {
     }
 
     amigos.push(amigo); 
-    console.log(amigos);
     limpiarcampo();
     mostrarAmigos();
 }
